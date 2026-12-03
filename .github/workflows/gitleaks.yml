@@ -1,0 +1,38 @@
+name: gitleaks
+# Segredo tem de ser visto ja no 1o envio de qualquer ramo, com ou sem pedido de
+# juncao. Por isso este portao mora sozinho e roda em todo push, alem do
+# pull_request. Os outros portoes ficam na `seguranca.yml`, que no push so roda na
+# main (m-envio, 09/11).
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+
+# So leitura do codigo. Nenhum segredo do repositorio e usado aqui.
+permissions:
+  contents: read
+jobs:
+  gitleaks:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - name: instala gitleaks livre
+        shell: bash
+        run: |
+          set -euo pipefail
+          version="8.30.1"
+          curl --fail --silent --show-error --location \
+            "https://github.com/gitleaks/gitleaks/releases/download/v${version}/gitleaks_${version}_linux_x64.tar.gz" \
+            | tar -xz -C "$RUNNER_TEMP"
+          echo "$RUNNER_TEMP" >> "$GITHUB_PATH"
+      - name: varre o historico com as regras da casa
+        shell: bash
+        run: |
+          set -euo pipefail
+          gitleaks git \
+            --config "$GITHUB_WORKSPACE/.gitleaks.toml" \
+            --redact \
+            --no-banner

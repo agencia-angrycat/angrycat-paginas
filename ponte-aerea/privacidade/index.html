@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Ponte Aérea · Política de privacidade</title>
+    <meta name="description" content="Como a extensão Ponte Aérea, da SOIA, trata os dados que lê." />
+    <link rel="icon" href="../icone.png" />
+    <style>
+      :root { --laranja: #f4601b; --texto: #1f1f1f; --apoio: #5f5e5a; --borda: #e6e4dd; }
+      * { box-sizing: border-box; }
+      body { margin: 0; font: 17px/1.7 system-ui, -apple-system, 'Segoe UI', sans-serif; color: var(--texto); background: #ffffff; }
+      main { max-width: 680px; margin: 0 auto; padding: 48px 24px 64px; }
+      header { display: flex; align-items: center; gap: 16px; padding-bottom: 24px; border-bottom: 1px solid var(--borda); }
+      header img { width: 56px; height: 56px; border-radius: 12px; }
+      h1 { font-size: 26px; line-height: 1.25; margin: 0; }
+      .data { margin: 4px 0 0; font-size: 14px; color: var(--apoio); }
+      h2 { font-size: 19px; margin: 40px 0 8px; }
+      p, li { margin: 0 0 12px; }
+      ul { padding-left: 22px; }
+      a { color: var(--laranja); }
+      footer { margin-top: 48px; padding-top: 24px; border-top: 1px solid var(--borda); font-size: 15px; color: var(--apoio); }
+    </style>
+  </head>
+  <body>
+    <main>
+      <header>
+        <img src="../icone.png" alt="" />
+        <div>
+          <h1>Ponte Aérea · Política de privacidade</h1>
+          <p class="data">Atualizada em 3 de dezembro de 2026</p>
+        </div>
+      </header>
+
+      <p style="margin-top: 24px">
+        A Ponte Aérea é a extensão do Chrome da SOIA, o sistema de gestão das agências de viagem. Ela é publicada pela
+        AngryCat e liga o navegador da agência à SOIA dela.
+      </p>
+
+      <h2>O que a extensão lê</h2>
+      <ul>
+        <li>
+          <strong>A reserva aérea, só quando o agente pede.</strong> Quando o agente de viagens clica em "Puxar da
+          companhia" na SOIA, ou no teste da própria extensão, ela abre a página "Minhas viagens" da GOL, da Azul ou da
+          LATAM. Depois que o agente clica no botão da companhia, ela lê a reserva mostrada: o localizador, os voos, os
+          nomes dos passageiros, os bilhetes, os assentos e a bagagem.
+        </li>
+        <li>
+          <strong>O endereço das abas abertas</strong>, só para saber se a SOIA da agência está aberta e mostrar isso na
+          janelinha.
+        </li>
+      </ul>
+      <p>Ela não lê nada sozinha, não faz consulta em segundo plano e não preenche nem lê senha.</p>
+
+      <h2>Para onde a reserva vai</h2>
+      <p>
+        Só para a aba da SOIA da agência que pediu. A SOIA guarda a reserva na viagem do cliente, no servidor da própria
+        agência. A extensão só conversa com as SOIAs da lista que vem dentro dela.
+      </p>
+      <p>A reserva não vai para a AngryCat, nem para anunciantes, corretores de dados ou qualquer outra empresa.</p>
+
+      <h2>O que a extensão guarda</h2>
+      <p>Nada da reserva. Até o navegador fechar, ela guarda só:</p>
+      <ul>
+        <li>o resultado do último teste, em números (por exemplo, "2 voos · 2 passageiros");</li>
+        <li>
+          os passos da última leitura e o caminho das páginas, sem nenhum dado da reserva, para mostrar onde uma leitura
+          parou.
+        </li>
+      </ul>
+
+      <h2>Quem responde pelos dados</h2>
+      <p>
+        A agência de viagens que usa a SOIA é a controladora dos dados dos clientes dela, nos termos da Lei Geral de
+        Proteção de Dados (Lei 13.709/2018). A extensão só leva a reserva da página da companhia até a SOIA da agência.
+      </p>
+
+      <h2>O uso limitado</h2>
+      <p>
+        O uso das informações recebidas pela extensão segue a política de dados do usuário da Chrome Web Store,
+        incluindo os requisitos de Uso Limitado: as informações servem só à função descrita acima, não são vendidas, não
+        são usadas em publicidade e não são usadas para avaliar crédito.
+      </p>
+
+      <footer>
+        AngryCat · <a href="mailto:carlos@angrycat.com.br">carlos@angrycat.com.br</a>
+      </footer>
+    </main>
+  </body>
+</html>

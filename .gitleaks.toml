@@ -1,0 +1,61 @@
+# .gitleaks.toml do angrycat-paginas -- copia das 4 regras da casa (instinto/.gitleaks.toml, 03/12/2026, obra 034).
+#
+# Quem le: o gitleaks, no pre-commit (.git/hooks/pre-commit) e no GitHub (.github/workflows/gitleaks.yml); os dois
+#          acham este arquivo sozinhos, na raiz.
+# Quando usar: sempre; mudar uma regra pede o OK do Carlos (lei, parte 3) e o teste
+#          plugin/roteiros/testes/gitleaks-da-casa.tests.ps1 verde.
+# Vale ate: a casa ganhar ou perder um fornecedor com segredo proprio.
+# De onde veio: cockpit-base/.gitleaks.toml (4 regras), triagem do comodo 1 da obra 008, item 7 ("reformar");
+#          entrou na obra 015, parte A (16/11/2026). Lei 1.1 (credencial so no cofre) e 1.4 (gitleaks em todo repo).
+#
+# As regras padrao do gitleaks continuam ligadas (OpenAI, Anthropic, GitHub, Slack, AWS, Telegram e outras). As 4
+# abaixo pegam o que o padrao nao pega. A lista de excecao compara so o segredo achado, nunca a linha: o nome do
+# fornecedor ao lado ("Hostinger KVM2", "uazapi api") nao pode liberar um token. Por isso as excecoes da Hostinger e
+# da Uazapi do Cockpit sairam: comparadas ao token, nunca casavam (revisao da parte A, 16/11).
+
+[extend]
+useDefault = true
+
+# --- Postgres: endereco de conexao com senha embutida -------------------------------------------------------------
+# Pega:     postgres://usuario:senha@host:5432/banco (e postgresql://)
+# Nao pega: endereco sem senha (postgres://localhost), exemplo em maiusculas (USER:PASSWORD), variavel ${...}
+[[rules]]
+id = "postgres-connection-string"
+description = "Endereco de conexao Postgres com senha embutida"
+regex = '''postgres(?:ql)?://[^\s:/@]+:[^\s@]{4,}@[^\s/]+'''
+keywords = ["postgres://", "postgresql://"]
+[[rules.allowlists]]
+description = "Exemplos obvios: tudo em maiusculas, palavras de exemplo e variaveis"
+regexes = [
+    '''postgres(?:ql)?://[A-Z_]+:[A-Z_]+@''',
+    '''postgres(?:ql)?://[a-z]+:(?:senha|pass|passwd|pwd|password)@''',
+    '''postgres(?:ql)?://\$\{[^}]+\}:\$\{[^}]+\}@''',
+]
+
+# --- Discord: endereco de webhook (quem tem o endereco manda mensagem no canal) -----------------------------------
+# Pega tambem canary.discord.com, ptb.discord.com e discordapp.com.
+[[rules]]
+id = "discord-webhook"
+description = "Endereco de webhook do Discord"
+regex = '''https://(?:canary\.|ptb\.)?discord(?:app)?\.com/api/webhooks/\d{17,20}/[\w-]{60,}'''
+keywords = ["discord.com/api/webhooks", "discordapp.com/api/webhooks"]
+
+# --- Hostinger: token de acesso -------------------------------------------------------------------------------------
+# Sem formato publico estavel: pega um texto longo e aleatorio ate 50 caracteres depois da palavra "hostinger".
+[[rules]]
+id = "hostinger-token-contextual"
+description = "Token da Hostinger (pela palavra ao lado e pela entropia)"
+regex = '''(?i)hostinger[^\n]{0,50}['"]?([A-Za-z0-9_\-]{32,})['"]?'''
+keywords = ["hostinger"]
+entropy = 3.5
+secretGroup = 1
+
+# --- Uazapi, Evolution API e Z-API: token do WhatsApp nao oficial ---------------------------------------------------
+# Sem formato publico: o mesmo jeito da Hostinger, pela palavra ao lado e pela entropia.
+[[rules]]
+id = "uazapi-token-contextual"
+description = "Token da Uazapi, Evolution API ou Z-API (pela palavra ao lado e pela entropia)"
+regex = '''(?i)(?:uazapi|evolution[_-]?api|z-?api)[^\n]{0,50}['"]?([A-Za-z0-9_\-]{32,})['"]?'''
+keywords = ["uazapi", "evolution-api", "evolution_api", "evolutionapi", "z-api", "zapi"]
+entropy = 3.5
+secretGroup = 1
